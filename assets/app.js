@@ -25,6 +25,22 @@
     track.innerHTML = html + html; // duplicated for seamless loop
   }
 
+  /* ---------- pricing toggle (yearly default) ---------- */
+  var PRICES = {
+    yearly: { amt: "₹4,400", note: "billed yearly (₹52,800) · <s>₹5,500</s> · <b>Save ₹13,200</b>" },
+    monthly: { amt: "₹5,500", note: "billed monthly · switch to yearly to save 20%" }
+  };
+  var tbtns = document.querySelectorAll(".toggle button");
+  tbtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRICES[b.dataset.period];
+      tbtns.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+      document.getElementById("price-amt").textContent = p.amt;
+      document.getElementById("price-note").innerHTML = p.note;
+    });
+  });
+  if (tbtns.length) document.getElementById("price-note").innerHTML = PRICES.yearly.note;
+
   /* ---------- nav border on scroll ---------- */
   var nav = document.getElementById("nav");
   var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
@@ -114,7 +130,7 @@
   function sendLead(d, status) {
     if (!CONFIG.leadEndpoint || !window.fetch) return;
     var body = {
-      _subject: (status === "booked" ? "Demo booked: " : "New lead: ") + d.company + " (" + d.name + ")",
+      _subject: (status === "booked" ? "Meeting booked: " : "New lead: ") + d.company + " (" + d.name + ")",
       _template: "table",
       _captcha: "false",
       status: status,
