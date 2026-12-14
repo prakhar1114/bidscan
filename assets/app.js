@@ -3,7 +3,7 @@
   "use strict";
 
   var CONFIG = {
-    calLink: "prakhar-jain-n0cuux/30min",
+    calLink: "prakhar-bidscan/30min",
     calNamespace: "demo",
     brand: "#0f5e63",
     // Step-1 answers are emailed here even if the visitor never books (FormSubmit, free).
