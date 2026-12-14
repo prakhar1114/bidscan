@@ -351,6 +351,8 @@ footer a:hover { color: var(--teal); }
   .nav-links { display: none; }
   .nav .btn { margin-left: auto; }
   .hero { padding: 40px 0 56px; }
+  .hero .eyebrow { font-size: 11.5px; letter-spacing: .02em; line-height: 1.5; }
+  .hero .eyebrow::before { display: none; }
   .versus, .steps, .filters { grid-template-columns: 1fr; }
   .versus .them { border-right: 0; border-bottom: 1px solid var(--line); }
   .versus > div, .pricing > div { padding: 24px; }
@@ -363,6 +365,11 @@ footer a:hover { color: var(--teal); }
   .alert-facts dd { font-size: 14px; }
   .alert-stack::before { inset: 14px -8px -10px 10px; }
   .funnel form { padding: 20px; }
+  .form-foot .btn { width: 100%; }
+  .form-foot small { order: 2; text-align: center; max-width: none; width: 100%; }
+  .annex div { grid-template-columns: 96px 1fr; }
+  .rows div { font-size: 13.5px; }
+  #cal-inline { min-height: 480px; }
   .funnel-steps div { padding: 12px 14px; font-size: 13px; }
   .mcta {
     display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30;

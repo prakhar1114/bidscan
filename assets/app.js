@@ -61,10 +61,14 @@
   /* ---------- mobile sticky CTA hides near the form ---------- */
   var mcta = document.getElementById("mcta");
   var book = document.getElementById("book");
-  if (mcta && book && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      mcta.classList.toggle("hide", entries[0].isIntersecting);
-    }, { threshold: 0.05 }).observe(book);
+  if (mcta && book) {
+    var checkCta = function () {
+      var r = book.getBoundingClientRect();
+      mcta.classList.toggle("hide", r.top < window.innerHeight - 80 && r.bottom > 0 || window.scrollY < 200);
+    };
+    window.addEventListener("scroll", checkCta, { passive: true });
+    window.addEventListener("resize", checkCta);
+    checkCta();
   }
 
   /* ---------- booking funnel ---------- */
