@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>bidscan.in — Only the government tenders your factory can win</title>
-  <meta name="description" content="Bidscan reads 10,000+ government tenders a day across GeM, IREPS, CPPP, state portals and PSUs, and sends manufacturers only the ones that match what they make — with a 30-second summary on WhatsApp.">
+  <meta name="description" content="Bidscan finds government tenders that match your product spec, location and size — and helps you read drawings, cost, check L1 rates and fill bid forms.">
   <meta name="theme-color" content="#0f5e63">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bidscan.in/">
@@ -45,13 +45,13 @@
       <div>
         <span class="eyebrow">Tender discovery for manufacturers</span>
         <h1>Only the tenders your factory can <em>actually win.</em></h1>
-        <p class="lede">Bidscan reads 10,000+ government tenders every day across GeM, IREPS, CPPP, state portals and PSUs — and sends you only the ones that match what you make, with a 30-second summary on WhatsApp.</p>
+        <p class="lede">Bidscan reads every government tender and sends you only the ones that match your product, location and size.</p>
         <div class="hero-ctas">
-          <a href="#book" class="btn btn-primary">Book a free 30-min demo <svg><use href="#i-arrow"/></svg></a>
-          <a href="#how" class="btn btn-ghost">See how it works</a>
+          <a href="#book" class="btn btn-primary">Book a free demo <svg><use href="#i-arrow"/></svg></a>
+          <a href="#how" class="btn btn-ghost">How it works</a>
         </div>
         <div class="hero-meta">
-          <span><b>50+</b> portals tracked daily</span>
+          <span><b>50+</b> portals daily</span>
           <span><b>WhatsApp</b> &amp; email alerts</span>
           <span>Built in <b>Bhopal</b></span>
         </div>
@@ -60,21 +60,21 @@
       <div class="alert-stack" aria-label="Example Bidscan alert">
         <span class="example-tag">EXAMPLE ALERT</span>
         <article class="alert">
-          <div class="alert-head"><span class="dot"></span> Bidscan · new match for you <span class="src">mptenders.gov.in</span></div>
+          <div class="alert-head"><span class="dot"></span> Bidscan · new match <span class="src">mptenders.gov.in</span></div>
           <div class="alert-body">
-            <div class="alert-title">Supply &amp; installation of SS 304 flanged pipe fittings — PHED Division, Bhopal</div>
+            <div class="alert-title">Supply of SS 304 flanged pipe fittings — PHED, Bhopal</div>
             <dl class="alert-facts">
-              <div><dt>Est. value</dt><dd>₹42.6 L</dd></div>
+              <div><dt>Value</dt><dd>₹42.6 L</dd></div>
               <div><dt>EMD</dt><dd>₹85,200</dd></div>
               <div><dt>Closes</dt><dd>22 Dec</dd></div>
             </dl>
             <ul class="checks">
-              <li><svg><use href="#i-check"/></svg> Matches your product: SS fittings, 2"–8"</li>
-              <li><svg><use href="#i-check"/></svg> In your state · drawings attached</li>
-              <li class="warn"><svg><use href="#i-warn"/></svg> PQ: 3-yr avg turnover ≥ ₹1.2 Cr — check</li>
-              <li><svg><use href="#i-check"/></svg> 3 past winners found for similar work</li>
+              <li><svg><use href="#i-check"/></svg> Product spec matches</li>
+              <li><svg><use href="#i-check"/></svg> In your state</li>
+              <li><svg><use href="#i-check"/></svg> Within your tender size</li>
+              <li class="warn"><svg><use href="#i-warn"/></svg> Turnover ≥ ₹1.2 Cr — check</li>
             </ul>
-            <div class="alert-foot"><span class="primary">Open summary</span><span>Download BOQ</span></div>
+            <div class="alert-foot"><span class="primary">Open summary</span><span>Last L1 rates</span></div>
           </div>
         </article>
       </div>
@@ -84,7 +84,7 @@
   <!-- PORTALS -->
   <div class="portals" aria-label="Portals covered">
     <div class="wrap">
-      <div class="portals-label">Tracking <b>50+ portals</b> daily</div>
+      <div class="portals-label">Tracking <b>50+ portals</b></div>
       <div class="marquee"><div class="marquee-track" id="portal-track"></div></div>
     </div>
   </div>
@@ -93,38 +93,35 @@
   <section class="block" id="how">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="eyebrow">The problem</span>
-        <h2>Keyword alerts send you everything. 9 out of 10 are useless.</h2>
-        <p>Search “valves” on a normal tender site and you get every civil contract that mentions a valve once in a 200-page PDF. Your team spends 2–3 hours a day opening documents just to say no.</p>
+        <span class="eyebrow">Smart tender search</span>
+        <h2>Keyword search sends you everything. 9 out of 10 are useless.</h2>
+        <p>Bidscan reads the tender documents and checks the real requirements.</p>
       </div>
 
       <div class="versus rv">
         <div class="them">
           <h3>Keyword search <span class="tag">TYPICAL</span></h3>
           <div class="feed">
-            <div class="feed-row"><s>Construction of boundary wall incl. valve chamber</s><span class="why">civil work</span></div>
-            <div class="feed-row"><s>Annual maintenance of pumping station, 5 yrs</s><span class="why">AMC</span></div>
-            <div class="feed-row"><s>Turnkey EPC water supply scheme, 42 villages</s><span class="why">too big</span></div>
-            <div class="feed-row"><s>Supply of misc. hardware items (Rs 40,000)</s><span class="why">too small</span></div>
-            <div class="feed-row"><s>Consultancy for valve audit</s><span class="why">service</span></div>
+            <div class="feed-row"><s>Boundary wall incl. valve chamber</s><span class="why">civil work</span></div>
+            <div class="feed-row"><s>Pumping station AMC, 5 yrs</s><span class="why">service</span></div>
+            <div class="feed-row"><s>EPC water supply, 42 villages</s><span class="why">too big</span></div>
+            <div class="feed-row"><s>Misc. hardware, ₹40,000</s><span class="why">too small</span></div>
           </div>
-          <p class="verdict"><b>Result:</b> hours wasted, and the one good tender gets missed.</p>
         </div>
         <div class="us">
-          <h3>Bidscan <span class="tag">SPEC-MATCHED</span></h3>
+          <h3>Bidscan <span class="tag">REQUIREMENT-MATCHED</span></h3>
           <div class="feed">
-            <div class="feed-row">Supply of DI sluice valves, PN16, DN100–300<span class="why">your product</span></div>
-            <div class="feed-row">Butterfly valves for WTP, rate contract 2 yrs<span class="why">your range</span></div>
-            <div class="feed-row">CI non-return valves — Jal Nigam, Indore<span class="why">your state</span></div>
+            <div class="feed-row">DI sluice valves, PN16, DN100–300<span class="why">your spec</span></div>
+            <div class="feed-row">Butterfly valves for WTP<span class="why">your size</span></div>
+            <div class="feed-row">CI non-return valves, Indore<span class="why">your state</span></div>
           </div>
-          <p class="verdict"><b>Result:</b> a short list you can actually quote on — every morning.</p>
         </div>
       </div>
 
       <ol class="filters rv">
-        <li><h4>Matches what you make</h4><p>We read the actual specs, BOQ and drawings — not just the title — against your product list, grades and sizes.</p></li>
-        <li><h4>Fits your size &amp; value</h4><p>Tenders that are too small to bother with or too big to qualify for are filtered out before you see them.</p></li>
-        <li><h4>You can qualify</h4><p>Turnover, experience and certificate requirements (PQ) are checked and flagged up front.</p></li>
+        <li><h4>Product specification</h4><p>Material, grade, size and rating — checked in the specs and BOQ.</p></li>
+        <li><h4>Location</h4><p>Only the states and districts you supply to.</p></li>
+        <li><h4>Tender size</h4><p>Value, EMD and turnover limits that fit your company.</p></li>
       </ol>
     </div>
   </section>
@@ -139,54 +136,22 @@
 
       <div class="feature rv">
         <div class="feature-copy">
-          <span class="num">01 — Tender summaries</span>
-          <h3>Skip the 200-page PDF. Decide in 30 seconds.</h3>
-          <p>Every matched tender comes with a short summary written for your business — what matches, what's missing, and whether it's worth your time.</p>
+          <span class="num">01 — Exact requirements</span>
+          <h3>Every requirement, pulled from the tender documents.</h3>
           <ul>
-            <li>Eligibility, EMD, tender fee and deadlines up front</li>
-            <li>BOQ line items extracted — no opening large files</li>
-            <li>Past winners and quoted rates for similar work</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <div class="docs" aria-hidden="true">
-            <div class="doc">NIT.pdf<i></i><i class="lit"></i><i></i><i></i></div>
-            <div class="doc">BOQ.xls<i></i><i></i><i class="lit"></i><i></i></div>
-            <div class="doc">Specs.pdf<i class="lit"></i><i></i><i></i><i class="lit"></i></div>
-          </div>
-          <div class="card">
-            <div class="card-title">Summary for your business</div>
-            <ul class="checks">
-              <li><svg><use href="#i-check"/></svg> Matched: your product</li>
-              <li class="warn"><svg><use href="#i-warn"/></svg> Missing: 1 PQ document</li>
-              <li><svg><use href="#i-check"/></svg> In your state</li>
-              <li><svg><use href="#i-check"/></svg> Drawings attached</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature rv">
-        <div class="feature-copy">
-          <span class="num">02 — Costing for your factory</span>
-          <h3>A cost sheet built on your shop floor, not a guess.</h3>
-          <p>Tell Bidscan about your factory once — your machines, their hourly rates and your labour rates. Every tender's drawings and BOQ are then costed the way your own estimator would do it.</p>
-          <ul>
-            <li>Material weight and current rate per item</li>
-            <li>Machine hours on your machines, at your machine rates</li>
-            <li>Labour by operation, at your labour rates</li>
-            <li>Make in-house vs. outsource, line by line</li>
+            <li>Specs, location and size extracted</li>
+            <li>Checked against your profile</li>
+            <li>Decide in 30 seconds, not 3 hours</li>
           </ul>
         </div>
         <div class="panel">
           <div class="card">
-            <div class="card-title">Cost sheet <span class="pill">linked to drawing #04</span></div>
-            <div class="rows">
-              <div class="hl"><span>Material · SS 304, 14.2 kg @ ₹289.8/kg</span><span>₹4,115</span></div>
-              <div class="hl"><span>Machine · CNC-2, 1.25 h @ ₹850/h</span><span>₹1,063</span></div>
-              <div class="hl"><span>Labour · fitting &amp; welding, 2 h @ ₹95/h</span><span>₹190</span></div>
-              <div class="amb"><span>Outsource coating · save 18%</span><span>₹680</span></div>
-              <div class="total"><span>Total unit cost</span><span>₹6,048</span></div>
+            <div class="card-title">Tender requirements <span class="pill">auto-checked</span></div>
+            <div class="req">
+              <div><svg><use href="#i-check"/></svg><span>SS 304 flanged fittings, 2"–8"</span><em>Specs p.14</em></div>
+              <div><svg><use href="#i-check"/></svg><span>Delivery: Bhopal, MP</span><em>NIT p.2</em></div>
+              <div><svg><use href="#i-check"/></svg><span>Value ₹42.6 L · EMD ₹85,200</span><em>NIT p.1</em></div>
+              <div class="w"><svg><use href="#i-warn"/></svg><span>Turnover ≥ ₹1.2 Cr (3 yrs)</span><em>PQ p.6</em></div>
             </div>
           </div>
         </div>
@@ -194,29 +159,97 @@
 
       <div class="feature rv">
         <div class="feature-copy">
-          <span class="num">03 — Bid documents</span>
-          <h3>Upload your company documents once. Get a draft bid for every tender.</h3>
-          <p>Add your company details, letterhead, certificates and past work orders to Bidscan one time. For each tender, it drafts the documents you need to submit — annexures, declarations, forms and the technical bid — already filled in.</p>
+          <span class="num">02 — Drawings</span>
+          <h3>Reads tender and specification drawings.</h3>
           <ul>
-            <li>One place for GST, PAN, MSME/Udyam, ISO and test certificates</li>
-            <li>Past work orders and turnover reused for experience and PQ</li>
-            <li>Drafts on your letterhead, in the tender's own format</li>
-            <li>You review, sign and submit</li>
+            <li>Dimensions, material and tolerances</li>
+            <li>Works on scanned drawings too</li>
+            <li>Linked straight to costing</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="card">
+            <div class="card-title">Drawing #04 · Flange assembly <span class="pill">read</span></div>
+            <div class="rows">
+              <div><span>Material</span><span>SS 304</span></div>
+              <div><span>Outer dia.</span><span>220 mm</span></div>
+              <div><span>Bolt holes</span><span>8 × Ø18</span></div>
+              <div><span>Tolerance</span><span>±0.1 mm</span></div>
+              <div><span>Finish</span><span>Epoxy coat</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature rv">
+        <div class="feature-copy">
+          <span class="num">03 — Costing</span>
+          <h3>Costing on your own factory floor.</h3>
+          <ul>
+            <li>Your machines and machine-hour rates</li>
+            <li>Your labour rates</li>
+            <li>Make in-house vs. outsource</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="card">
+            <div class="card-title">Cost sheet <span class="pill">drawing #04</span></div>
+            <div class="rows">
+              <div class="hl"><span>Material · 14.2 kg SS 304</span><span>₹4,115</span></div>
+              <div class="hl"><span>Machine · CNC-2, 1.25 h</span><span>₹1,063</span></div>
+              <div class="hl"><span>Labour · welding, 2 h</span><span>₹190</span></div>
+              <div class="amb"><span>Coating · outsourced</span><span>₹680</span></div>
+              <div class="total"><span>Unit cost</span><span>₹6,048</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature rv">
+        <div class="feature-copy">
+          <span class="num">04 — L1 rates</span>
+          <h3>See past L1 rates for similar products.</h3>
+          <ul>
+            <li>Winning prices from past tenders</li>
+            <li>Who won, and where</li>
+            <li>Bid with confidence</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="card">
+            <div class="card-title">L1 rates · SS flanged fittings</div>
+            <div class="rows">
+              <div><span>PHED Indore · Aug 2026</span><span>₹5,820</span></div>
+              <div><span>Jal Nigam Jabalpur · Jun 2026</span><span>₹6,140</span></div>
+              <div><span>Smart City Bhopal · Mar 2026</span><span>₹6,390</span></div>
+              <div class="hl"><span>Your unit cost</span><span>₹6,048</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature rv">
+        <div class="feature-copy">
+          <span class="num">05 — Bid documents</span>
+          <h3>Upload once. Forms fill themselves.</h3>
+          <ul>
+            <li>Company details and certificates saved once</li>
+            <li>Fills scanned, non-OCR forms with ease</li>
+            <li>Drafts on your letterhead, ready to sign</li>
           </ul>
         </div>
         <div class="panel">
           <div class="vault" aria-label="Uploaded company documents">
             <span class="vault-label">Your documents</span>
-            <span>GST cert</span><span>Udyam</span><span>ISO 9001</span><span>Work orders · 6</span><span>Balance sheets · 3 yrs</span>
+            <span>GST</span><span>Udyam</span><span>ISO 9001</span><span>Work orders</span><span>Balance sheets</span>
           </div>
           <div class="card">
-            <div class="letterhead">YOUR COMPANY LETTERHEAD</div>
-            <div class="card-title">Drafted bid annexure <span class="pill">auto-filled</span></div>
+            <div class="card-title">Annexure-III <span class="pill amber">scanned form</span><span class="pill">filled</span></div>
             <div class="annex">
-              <div><label>Company name</label><output>Apex Fabrication Pvt. Ltd.</output></div>
-              <div><label>GST / PAN</label><output>23AABCA1234F1Z5</output></div>
-              <div><label>Tender ref.</label><output>GEM/2026/B/482910</output></div>
-              <div><label>Certificates</label><output>ISO, MSME &amp; declarations</output></div>
+              <div><label>Company</label><output>Apex Fabrication Pvt. Ltd.</output></div>
+              <div><label>GSTIN</label><output>23AABCA1234F1Z5</output></div>
+              <div><label>Turnover (3 yrs)</label><output>₹1.8 Cr avg.</output></div>
+              <div><label>Signatory</label><output>R. Sharma, Director</output></div>
             </div>
           </div>
         </div>
@@ -224,28 +257,19 @@
 
       <div class="feature rv">
         <div class="feature-copy">
-          <span class="num">04 — Subcontract radar</span>
-          <h3>Track big tender winners. Win subcontracting orders.</h3>
-          <p>When a large EPC firm wins a highway, railway or power project, it needs suppliers. Bidscan tracks awarded tenders and tells you who won work that needs what you make — so you can reach them first.</p>
+          <span class="num">06 — Subcontract radar</span>
+          <h3>Supply to the big winners.</h3>
           <ul>
-            <li>Awarded tenders tracked across portals</li>
-            <li>Scope matched to your products</li>
-            <li>Steady work and big-project experience</li>
+            <li>Large awarded projects tracked</li>
+            <li>Matched to what you make</li>
+            <li>Reach the winner first</li>
           </ul>
         </div>
         <div class="panel">
           <div class="radar-list">
-            <div><span class="b"></span>Highway &amp; bridge work<span class="amt">₹450 Cr</span></div>
-            <div><span class="b"></span>Railway electrification<span class="amt">₹120 Cr</span></div>
-            <div><span class="b y"></span>Power plant BoP<span class="amt">₹85 Cr</span></div>
-          </div>
-          <div class="card">
-            <div class="card-title">Subcontracting alert <span class="pill amber">new winner tracked</span></div>
-            <div class="rows">
-              <div><span>Project</span><span>Highway &amp; bridge work</span></div>
-              <div><span>Prime winner</span><span>Large EPC · ₹450 Cr</span></div>
-              <div class="hl"><span>Matched scope</span><span>Steel fabrication</span></div>
-            </div>
+            <div><span class="b"></span>Highway &amp; bridge · steel fabrication<span class="amt">₹450 Cr</span></div>
+            <div><span class="b"></span>Railway electrification · structures<span class="amt">₹120 Cr</span></div>
+            <div><span class="b y"></span>Power plant BoP · piping<span class="amt">₹85 Cr</span></div>
           </div>
         </div>
       </div>
@@ -260,9 +284,9 @@
         <h2>Set up once. Get matched tenders every day.</h2>
       </div>
       <div class="steps rv">
-        <div class="step"><span class="n">STEP 01</span><h3>30-minute call</h3><p>Tell us what you make, the sizes and grades, your capacity and the states you supply to. Bring a product catalogue if you have one.</p><div class="when">TODAY</div></div>
-        <div class="step"><span class="n">STEP 02</span><h3>We build your profile</h3><p>Our team sets up your matching profile and shows you the tenders it would have caught over the last few weeks. You correct it until it's right.</p><div class="when">FIRST WEEK</div></div>
-        <div class="step"><span class="n">STEP 03</span><h3>Daily alerts</h3><p>Matched tenders land on WhatsApp and email every morning, with summaries, documents and deadlines. Nothing to install.</p><div class="when">EVERY DAY</div></div>
+        <div class="step"><span class="n">STEP 01</span><h3>30-minute call</h3><p>Tell us what you make and where you supply.</p></div>
+        <div class="step"><span class="n">STEP 02</span><h3>We set you up</h3><p>Your products, machines and documents — done for you.</p></div>
+        <div class="step"><span class="n">STEP 03</span><h3>Daily alerts</h3><p>Matched tenders on WhatsApp and email every morning.</p></div>
       </div>
     </div>
   </section>
@@ -272,30 +296,28 @@
     <div class="wrap">
       <div class="sec-head rv">
         <span class="eyebrow">Pricing</span>
-        <h2>One tender you win pays for years of Bidscan.</h2>
+        <h2>One tender won pays for years of Bidscan.</h2>
       </div>
       <div class="pricing rv">
         <div class="price-main">
-          <span class="eyebrow">Tender discovery</span>
+          <span class="eyebrow">Tender search</span>
           <div class="price"><span class="from">from</span><strong>₹5,500</strong><span class="per">/ month</span></div>
-          <p class="price-note">Final price depends on your product range and number of states.</p>
           <ul class="incl">
-            <li><svg><use href="#i-check"/></svg> Daily screening across GeM, IREPS, CPPP, state portals and PSUs</li>
-            <li><svg><use href="#i-check"/></svg> Spec-level matching to your products, sizes and grades</li>
-            <li><svg><use href="#i-check"/></svg> Tender summaries with PQ, EMD and BOQ extracted</li>
-            <li><svg><use href="#i-check"/></svg> Alerts on WhatsApp and email</li>
-            <li><svg><use href="#i-check"/></svg> A dedicated person who knows your business</li>
+            <li><svg><use href="#i-check"/></svg> 50+ portals, checked daily</li>
+            <li><svg><use href="#i-check"/></svg> Matched on spec, location and size</li>
+            <li><svg><use href="#i-check"/></svg> Tender summaries</li>
+            <li><svg><use href="#i-check"/></svg> WhatsApp and email alerts</li>
           </ul>
         </div>
         <div class="price-side">
-          <h3>Need more than alerts?</h3>
-          <p>Add-ons for teams that bid regularly. Priced on the call.</p>
+          <h3>Add-ons</h3>
           <ul class="addons">
-            <li>Costing on your machine &amp; labour rates</li>
-            <li>Bid document drafting from your company records</li>
-            <li>Subcontract radar on awarded tenders</li>
+            <li>Drawing reading &amp; costing</li>
+            <li>Past L1 rates</li>
+            <li>Bid document filling</li>
+            <li>Subcontract radar</li>
           </ul>
-          <a href="#book" class="btn btn-primary">Book a demo to get a quote</a>
+          <a href="#book" class="btn btn-primary">Get a quote</a>
         </div>
       </div>
     </div>
@@ -307,18 +329,13 @@
       <div class="book-intro">
         <span class="eyebrow">Book a demo</span>
         <h2>See the tenders you missed last month.</h2>
-        <p>A free 30-minute call with our founder. Tell us what you make — we'll show you real tenders from the last few weeks that match.</p>
-        <ul class="agenda">
-          <li><b>10 min</b><span>Your products, capacity and the states you supply to</span></li>
-          <li><b>15 min</b><span>Live: matched tenders for your business, with summaries</span></li>
-          <li><b>5 min</b><span>Pricing and next steps — no obligation</span></li>
-        </ul>
+        <p>Free 30-minute call. Tell us what you make — we'll show you matching tenders.</p>
         <p class="alt-contact">Prefer WhatsApp? <a href="https://wa.me/918828290628?text=Hi%2C%20I%27d%20like%20a%20Bidscan%20demo." target="_blank" rel="noopener">+91 88282 90628</a><br>or email <a href="mailto:contact@bidscan.in">contact@bidscan.in</a></p>
       </div>
 
       <div class="funnel" id="funnel">
         <div class="funnel-steps" aria-hidden="true">
-          <div class="on" id="fs1"><span class="k">1</span> About your business</div>
+          <div class="on" id="fs1"><span class="k">1</span> About you</div>
           <div id="fs2"><span class="k">2</span> Pick a time</div>
         </div>
 
@@ -332,20 +349,20 @@
             <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           </div>
           <div class="field">
-            <label for="f-products">What do you make or supply? <span class="hint">— products, sizes, grades</span></label>
-            <textarea id="f-products" name="products" placeholder="e.g. SS &amp; MS fasteners M24 and above, alloy steel, to drawing" required></textarea>
+            <label for="f-products">What do you make?</label>
+            <textarea id="f-products" name="products" placeholder="e.g. SS fasteners M24+, to drawing" required></textarea>
           </div>
           <fieldset class="field">
             <legend>Where do you bid today?</legend>
             <div class="chips" role="radiogroup">
-              <label class="chip"><input type="radio" name="stage" value="Not bidding yet"><span>Not bidding yet</span></label>
+              <label class="chip"><input type="radio" name="stage" value="Not bidding yet"><span>Not yet</span></label>
               <label class="chip"><input type="radio" name="stage" value="GeM only"><span>GeM only</span></label>
-              <label class="chip"><input type="radio" name="stage" value="GeM + state/PSU portals"><span>GeM + state / PSU portals</span></label>
-              <label class="chip"><input type="radio" name="stage" value="Bidding regularly, many portals"><span>Bidding regularly</span></label>
+              <label class="chip"><input type="radio" name="stage" value="GeM + state/PSU portals"><span>GeM + state / PSU</span></label>
+              <label class="chip"><input type="radio" name="stage" value="Bidding regularly, many portals"><span>Many portals</span></label>
             </div>
           </fieldset>
           <fieldset class="field">
-            <legend>States you supply to <span class="hint">— pick any</span></legend>
+            <legend>States you supply to</legend>
             <div class="chips">
               <label class="chip"><input type="checkbox" name="states" value="Madhya Pradesh"><span>Madhya Pradesh</span></label>
               <label class="chip"><input type="checkbox" name="states" value="Maharashtra"><span>Maharashtra</span></label>
@@ -358,20 +375,20 @@
           </fieldset>
           <p class="err" id="form-err" role="alert">Please fill in the highlighted fields.</p>
           <div class="form-foot">
-            <small>We only use this to prepare for your call. No spam.</small>
+            <small>No spam. Only used for your call.</small>
             <button type="submit" class="btn btn-primary">Next: pick a time <svg><use href="#i-arrow"/></svg></button>
           </div>
         </form>
 
         <div class="cal-wrap" id="cal-wrap">
-          <div class="cal-bar"><span id="cal-hello">Pick a time that works for you.</span><button type="button" id="cal-back">← Edit details</button></div>
+          <div class="cal-bar"><span id="cal-hello">Pick a time.</span><button type="button" id="cal-back">← Edit details</button></div>
           <div id="cal-inline"><div class="cal-loading">Loading calendar…</div></div>
         </div>
 
         <div class="done-msg" id="done-msg" role="status">
           <div class="tick"><svg width="28" height="28"><use href="#i-check"/></svg></div>
           <h3>You're booked.</h3>
-          <p>A calendar invite is on its way to your email. We'll also message you on WhatsApp before the call with a few tenders we've already found for you.</p>
+          <p>Calendar invite sent to your email. See you on the call.</p>
         </div>
       </div>
     </div>
@@ -382,14 +399,13 @@
     <div class="wrap faq">
       <div class="sec-head rv" style="margin-bottom:0">
         <span class="eyebrow">FAQ</span>
-        <h2>Questions manufacturers ask us.</h2>
+        <h2>Common questions.</h2>
       </div>
       <div class="rv">
-        <details><summary>Which portals do you cover?</summary><p>GeM, CPPP (eprocure.gov.in), IREPS (Railways), defence procurement, PSU portals like BHEL, NTPC, BEL, BEML, Coal India and IOCL, and state e-procurement portals across India — 50+ in total, checked every day.</p></details>
-        <details><summary>How is this different from other tender sites?</summary><p>Most tender sites match keywords in titles. We read the tender documents — specs, BOQ, drawings, eligibility — and match them to what your factory actually makes and can qualify for. You get fewer alerts, and the ones you get are worth opening.</p></details>
-        <details><summary>Do I need to install any software?</summary><p>No. Alerts and summaries come on WhatsApp and email.</p></details>
-        <details><summary>We already have someone checking tenders. Why do we need this?</summary><p>Bidscan makes that person faster. Instead of 2–3 hours of opening PDFs, they get a shortlist with the important details already pulled out — and they stop missing tenders on portals they don't check.</p></details>
-        <details><summary>Can you help with the actual bid?</summary><p>Yes. Bidscan can cost a tender using your own machines, machine-hour rates and labour rates, and draft the submission documents from the company details and certificates you upload once. Both are add-ons — we'll scope them on the demo call.</p></details>
+        <details><summary>Which portals do you cover?</summary><p>GeM, CPPP, IREPS, defence, PSUs (BHEL, NTPC, BEL, Coal India, IOCL…) and state portals — 50+ in total.</p></details>
+        <details><summary>How is this different from other tender sites?</summary><p>They match keywords. We read the documents and match on spec, location and size.</p></details>
+        <details><summary>Do I need to install anything?</summary><p>No. Alerts come on WhatsApp and email.</p></details>
+        <details><summary>Can you help with costing and bid documents?</summary><p>Yes — drawing reading, costing on your rates, L1 rates and form filling are add-ons.</p></details>
       </div>
     </div>
   </section>

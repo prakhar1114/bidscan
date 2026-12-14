@@ -169,14 +169,14 @@ section.block { padding: 104px 0; }
 
 /* feature rows */
 .features { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; padding: 56px 0; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; padding: 44px 0; }
 .feature + .feature { border-top: 1px solid var(--line-2); }
 .feature:nth-child(odd) .feature-copy { order: 2; }
 .feature-copy .num { font: 500 13px/1 var(--mono); color: var(--teal); }
 .feature-copy h3 { font-size: clamp(26px, 2.8vw, 34px); font-weight: 700; margin: 12px 0 14px; }
 .feature-copy p { color: var(--ink-2); font-size: 17px; max-width: 480px; }
-.feature-copy ul { list-style: none; margin-top: 20px; display: grid; gap: 8px; }
-.feature-copy li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-2); }
+.feature-copy ul { list-style: none; margin-top: 8px; display: grid; gap: 8px; }
+.feature-copy li { display: flex; gap: 10px; font-size: 16px; color: var(--ink-2); }
 .feature-copy li::before { content: "—"; color: var(--teal); }
 .panel { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; box-shadow: 0 12px 28px -18px rgba(16, 40, 48, .25); }
@@ -210,6 +210,14 @@ section.block { padding: 104px 0; }
 .vault-label { font: 500 12px/1 var(--mono); color: var(--muted); margin-right: 4px; text-transform: uppercase; letter-spacing: .04em; }
 .vault span:not(.vault-label) { font-size: 13px; padding: 6px 10px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
 .vault span:not(.vault-label)::before { content: "✓ "; color: var(--teal); font-weight: 600; }
+
+.req { display: grid; gap: 6px; }
+.req div { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 7px; background: var(--teal-50); font-size: 14px; font-weight: 500; }
+.req div.w { background: var(--amber-50); }
+.req svg { width: 16px; height: 16px; color: var(--teal); }
+.req .w svg { color: var(--amber-600); }
+.req em { font: 500 11px/1 var(--mono); font-style: normal; color: var(--muted); }
+.card-title .pill + .pill { margin-left: -2px; }
 
 /* how it works */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
