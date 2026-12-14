@@ -8,7 +8,7 @@
     brand: "#0f5e63",
     // Step-1 answers are emailed here even if the visitor never books (FormSubmit, free).
     // First submission triggers a one-time activation email to this address.
-    leadEndpoint: "https://formsubmit.co/ajax/prakhar@bidscan.in"
+    leadEndpoint: "https://formsubmit.co/ajax/5558de3573aa2a2f160932823a455a7c"
   };
 
   /* ---------- portal marquee ---------- */
