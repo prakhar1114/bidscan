@@ -3,389 +3,407 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>bidscan.in — Coming Soon</title>
-  <meta name="description" content="bidscan.in is coming soon. An intelligent platform for tender tracking, bid discovery, and procurement insights across India.">
-  <meta name="theme-color" content="#0b0f19">
-
-  <!-- Open Graph / Social Media -->
+  <title>bidscan.in — Only the government tenders your factory can win</title>
+  <meta name="description" content="Bidscan reads 10,000+ government tenders a day across GeM, IREPS, CPPP, state portals and PSUs, and sends manufacturers only the ones that match what they make — with a 30-second summary on WhatsApp.">
+  <meta name="theme-color" content="#0f5e63">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bidscan.in/">
-  <meta property="og:title" content="bidscan.in — Coming Soon">
-  <meta property="og:description" content="An intelligent platform for tender tracking and bid discovery. Coming soon.">
-
-  <!-- Minimal SVG Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284c7'/><path d='M30 32h40M30 46h40M30 60h26' stroke='white' stroke-width='7' stroke-linecap='round'/><circle cx='68' cy='68' r='14' fill='%2338bdf8' stroke='%230b0f19' stroke-width='4'/><path d='M78 78l10 10' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/></svg>">
-
-  <style>
-    :root {
-      --bg-primary: #080c14;
-      --bg-card: rgba(15, 23, 42, 0.65);
-      --card-border: rgba(56, 189, 248, 0.15);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-      --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-      --badge-bg: rgba(56, 189, 248, 0.1);
-      --badge-border: rgba(56, 189, 248, 0.25);
-      --badge-text: #7dd3fc;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-      position: relative;
-      padding: 1.5rem;
-      line-height: 1.5;
-    }
-
-    /* Ambient Background Glows */
-    .bg-glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .glow-1 {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, rgba(14, 165, 233, 0) 70%);
-      top: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .glow-2 {
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
-      bottom: 5%;
-      left: 20%;
-    }
-
-    .glow-3 {
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 70%);
-      top: 30%;
-      right: 15%;
-    }
-
-    /* Main Container */
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      width: 100%;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Glass Card */
-    .card {
-      width: 100%;
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 3rem 2.25rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(56, 189, 248, 0.05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Logo Badge */
-    .logo-container {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 2rem;
-    }
-
-    .logo-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .logo-icon svg {
-      width: 28px;
-      height: 28px;
-      fill: none;
-      stroke: white;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .brand-name {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .brand-name .tld {
-      color: var(--accent);
-    }
-
-    /* Status Pill */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.4rem 1rem;
-      border-radius: 9999px;
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--badge-text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 1.75rem;
-      letter-spacing: 0.02em;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.4;
-        transform: scale(0.85);
-      }
-    }
-
-    /* Headlines */
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.15;
-      margin-bottom: 1.2rem;
-      color: #ffffff;
-    }
-
-    .gradient-text {
-      background: var(--accent-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .description {
-      font-size: clamp(1rem, 2.5vw, 1.15rem);
-      color: var(--text-secondary);
-      max-width: 520px;
-      line-height: 1.6;
-      margin-bottom: 2.5rem;
-    }
-
-    /* Feature highlights */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1rem;
-      width: 100%;
-      margin-bottom: 2.5rem;
-    }
-
-    .feature-item {
-      background: rgba(30, 41, 59, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 1.1rem 0.9rem;
-      text-align: center;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .feature-item:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.3);
-    }
-
-    .feature-icon {
-      font-size: 1.4rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .feature-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.2rem;
-    }
-
-    .feature-desc {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* Contact / Inquiries */
-    .contact-card {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 1.75rem;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .contact-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      padding: 0.6rem 1.25rem;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      transition: all 0.2s ease;
-    }
-
-    .contact-link:hover {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.4);
-      transform: translateY(-1px);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 2rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-    }
-
-    @media (max-width: 640px) {
-      .card {
-        padding: 2.25rem 1.5rem;
-      }
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <meta property="og:title" content="bidscan.in — Only the tenders your factory can win">
+  <meta property="og:description" content="AI tender discovery for Indian manufacturers. Spec-level matching, PQ checks and bid packs — alerts on WhatsApp & email.">
+  <meta property="og:image" content="https://bidscan.in/assets/creatives/smart-filter.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f5e63'/><path d='M18 20h22M18 30h22M18 40h12' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='42' cy='42' r='8' fill='none' stroke='%23cbe9e7' stroke-width='4'/><path d='M48 48l6 6' stroke='%23cbe9e7' stroke-width='4' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="bg-glow glow-1"></div>
-  <div class="bg-glow glow-2"></div>
-  <div class="bg-glow glow-3"></div>
 
-  <main class="container">
-    <div class="card">
-      <!-- Brand Logo -->
-      <div class="logo-container">
-        <div class="logo-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-            <circle cx="17" cy="17" r="3"></circle>
-            <line x1="19.2" y1="19.2" x2="22" y2="22"></line>
-          </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 3l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4M10 14.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="bidscan.in home">bidscan<span>.in</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">What you get</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#book" class="btn btn-primary btn-sm">Book a demo</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Tender discovery for manufacturers</span>
+        <h1>Only the tenders your factory can <em>actually win.</em></h1>
+        <p class="lede">Bidscan reads 10,000+ government tenders every day across GeM, IREPS, CPPP, state portals and PSUs — and sends you only the ones that match what you make, with a 30-second summary on WhatsApp.</p>
+        <div class="hero-ctas">
+          <a href="#book" class="btn btn-primary">Book a free 30-min demo <svg><use href="#i-arrow"/></svg></a>
+          <a href="#how" class="btn btn-ghost">See how it works</a>
         </div>
-        <div class="brand-name">bidscan<span class="tld">.in</span></div>
-      </div>
-
-      <!-- Live Status Pill -->
-      <div class="status-badge" role="status">
-        <span class="pulse-dot"></span>
-        <span>Under Active Development</span>
-      </div>
-
-      <!-- Main Headline -->
-      <h1>
-        <span class="gradient-text">bidscan.in</span> is coming soon
-      </h1>
-
-      <!-- Description -->
-      <p class="description">
-        We are building a faster, smarter platform for tender discovery, tracking, and bid intelligence across India.
-      </p>
-
-      <!-- Highlights -->
-      <div class="features-grid">
-        <div class="feature-item">
-          <div class="feature-icon">⚡</div>
-          <div class="feature-title">Smart Discovery</div>
-          <div class="feature-desc">Aggregate & monitor tenders seamlessly</div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">🔍</div>
-          <div class="feature-title">Bid Insights</div>
-          <div class="feature-desc">Intelligent scanning & requirement extraction</div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">🔔</div>
-          <div class="feature-title">Instant Alerts</div>
-          <div class="feature-desc">Never miss critical deadlines or updates</div>
+        <div class="hero-meta">
+          <span><b>50+</b> portals tracked daily</span>
+          <span><b>WhatsApp</b> &amp; email alerts</span>
+          <span>Built in <b>Bhopal</b></span>
         </div>
       </div>
 
-      <!-- Inquiries / Contact -->
-      <div class="contact-card">
-        <span class="contact-label">For inquiries or early access:</span>
-        <a href="mailto:contact@bidscan.in" class="contact-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-          contact@bidscan.in
-        </a>
+      <div class="alert-stack" aria-label="Example Bidscan alert">
+        <span class="example-tag">EXAMPLE ALERT</span>
+        <article class="alert">
+          <div class="alert-head"><span class="dot"></span> Bidscan · new match for you <span class="src">mptenders.gov.in</span></div>
+          <div class="alert-body">
+            <div class="alert-title">Supply &amp; installation of SS 304 flanged pipe fittings — PHED Division, Bhopal</div>
+            <dl class="alert-facts">
+              <div><dt>Est. value</dt><dd>₹42.6 L</dd></div>
+              <div><dt>EMD</dt><dd>₹85,200</dd></div>
+              <div><dt>Closes</dt><dd>22 Dec</dd></div>
+            </dl>
+            <ul class="checks">
+              <li><svg><use href="#i-check"/></svg> Matches your product: SS fittings, 2"–8"</li>
+              <li><svg><use href="#i-check"/></svg> In your state · drawings attached</li>
+              <li class="warn"><svg><use href="#i-warn"/></svg> PQ: 3-yr avg turnover ≥ ₹1.2 Cr — check</li>
+              <li><svg><use href="#i-check"/></svg> 3 past winners found for similar work</li>
+            </ul>
+            <div class="alert-foot"><span class="primary">Open summary</span><span>Download BOQ</span></div>
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-    <footer>
-      &copy; 2026 bidscan.in &bull; All rights reserved.
-    </footer>
-  </main>
+  <!-- PORTALS -->
+  <div class="portals" aria-label="Portals covered">
+    <div class="wrap">
+      <div class="portals-label">Tracking <b>50+ portals</b> daily</div>
+      <div class="marquee"><div class="marquee-track" id="portal-track"></div></div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">The problem</span>
+        <h2>Keyword alerts send you everything. 9 out of 10 are useless.</h2>
+        <p>Search “valves” on a normal tender site and you get every civil contract that mentions a valve once in a 200-page PDF. Your team spends 2–3 hours a day opening documents just to say no.</p>
+      </div>
+
+      <div class="versus rv">
+        <div class="them">
+          <h3>Keyword search <span class="tag">TYPICAL</span></h3>
+          <div class="feed">
+            <div class="feed-row"><s>Construction of boundary wall incl. valve chamber</s><span class="why">civil work</span></div>
+            <div class="feed-row"><s>Annual maintenance of pumping station, 5 yrs</s><span class="why">AMC</span></div>
+            <div class="feed-row"><s>Turnkey EPC water supply scheme, 42 villages</s><span class="why">too big</span></div>
+            <div class="feed-row"><s>Supply of misc. hardware items (Rs 40,000)</s><span class="why">too small</span></div>
+            <div class="feed-row"><s>Consultancy for valve audit</s><span class="why">service</span></div>
+          </div>
+          <p class="verdict"><b>Result:</b> hours wasted, and the one good tender gets missed.</p>
+        </div>
+        <div class="us">
+          <h3>Bidscan <span class="tag">SPEC-MATCHED</span></h3>
+          <div class="feed">
+            <div class="feed-row">Supply of DI sluice valves, PN16, DN100–300<span class="why">your product</span></div>
+            <div class="feed-row">Butterfly valves for WTP, rate contract 2 yrs<span class="why">your range</span></div>
+            <div class="feed-row">CI non-return valves — Jal Nigam, Indore<span class="why">your state</span></div>
+          </div>
+          <p class="verdict"><b>Result:</b> a short list you can actually quote on — every morning.</p>
+        </div>
+      </div>
+
+      <ol class="filters rv">
+        <li><h4>Matches what you make</h4><p>We read the actual specs, BOQ and drawings — not just the title — against your product list, grades and sizes.</p></li>
+        <li><h4>Fits your size &amp; value</h4><p>Tenders that are too small to bother with or too big to qualify for are filtered out before you see them.</p></li>
+        <li><h4>You can qualify</h4><p>Turnover, experience and certificate requirements (PQ) are checked and flagged up front.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="block features" id="features">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">What you get</span>
+        <h2>From finding the tender to submitting the bid.</h2>
+      </div>
+
+      <div class="feature rv">
+        <div class="feature-copy">
+          <span class="num">01 — Tender summaries</span>
+          <h3>Skip the 200-page PDF. Decide in 30 seconds.</h3>
+          <p>Every matched tender comes with a short summary written for your business — what matches, what's missing, and whether it's worth your time.</p>
+          <ul>
+            <li>Eligibility, EMD, tender fee and deadlines up front</li>
+            <li>BOQ line items extracted — no opening large files</li>
+            <li>Past winners and quoted rates for similar work</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="docs" aria-hidden="true">
+            <div class="doc">NIT.pdf<i></i><i class="lit"></i><i></i><i></i></div>
+            <div class="doc">BOQ.xls<i></i><i></i><i class="lit"></i><i></i></div>
+            <div class="doc">Specs.pdf<i class="lit"></i><i></i><i></i><i class="lit"></i></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Summary for your business</div>
+            <ul class="checks">
+              <li><svg><use href="#i-check"/></svg> Matched: your product</li>
+              <li class="warn"><svg><use href="#i-warn"/></svg> Missing: 1 PQ document</li>
+              <li><svg><use href="#i-check"/></svg> In your state</li>
+              <li><svg><use href="#i-check"/></svg> Drawings attached</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature rv">
+        <div class="feature-copy">
+          <span class="num">02 — Costing from drawings</span>
+          <h3>From tender drawings to an accurate cost sheet.</h3>
+          <p>Drawings and BOQ are turned into a cost sheet built around your own factory — material, machine time, what to make in-house and what to outsource.</p>
+          <ul>
+            <li>Material weight and rate per item</li>
+            <li>Make vs. buy, mapped to your machines</li>
+            <li>Quote in minutes, not days</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="card">
+            <div class="card-title">Cost sheet <span class="pill">linked to drawing #04</span></div>
+            <div class="rows">
+              <div class="hl"><span>SS 304 · 14.2 kg @ ₹289.8/kg</span><span>₹4,115</span></div>
+              <div class="hl"><span>Make in-house: CNC-2</span><span>₹1,250</span></div>
+              <div class="amb"><span>Outsource coating · save 18%</span><span>₹680</span></div>
+              <div class="total"><span>Total unit cost</span><span>₹6,045</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature rv">
+        <div class="feature-copy">
+          <span class="num">03 — Bid preparation</span>
+          <h3>Complete bid submissions in minutes.</h3>
+          <p>Annexures, declarations and forms are filled from your company records — on your letterhead, with your certificates attached. One formatting mistake can disqualify a bid; we take that off your plate.</p>
+          <ul>
+            <li>Technical bid and annexures pre-filled</li>
+            <li>GST, PAN, ISO, MSME and experience docs compiled</li>
+            <li>Ready for your stamp and signature</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="card">
+            <div class="letterhead">YOUR COMPANY LETTERHEAD</div>
+            <div class="card-title">Completed bid annexure <span class="pill">bid pack ready</span></div>
+            <div class="annex">
+              <div><label>Company name</label><output>Apex Fabrication Pvt. Ltd.</output></div>
+              <div><label>GST / PAN</label><output>23AABCA1234F1Z5</output></div>
+              <div><label>Tender ref.</label><output>GEM/2026/B/482910</output></div>
+              <div><label>Certificates</label><output>ISO, MSME &amp; declarations</output></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature rv">
+        <div class="feature-copy">
+          <span class="num">04 — Subcontract radar</span>
+          <h3>Track big tender winners. Win subcontracting orders.</h3>
+          <p>When a large EPC firm wins a highway, railway or power project, it needs suppliers. Bidscan tracks awarded tenders and tells you who won work that needs what you make — so you can reach them first.</p>
+          <ul>
+            <li>Awarded tenders tracked across portals</li>
+            <li>Scope matched to your products</li>
+            <li>Steady work and big-project experience</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="radar-list">
+            <div><span class="b"></span>Highway &amp; bridge work<span class="amt">₹450 Cr</span></div>
+            <div><span class="b"></span>Railway electrification<span class="amt">₹120 Cr</span></div>
+            <div><span class="b y"></span>Power plant BoP<span class="amt">₹85 Cr</span></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Subcontracting alert <span class="pill amber">new winner tracked</span></div>
+            <div class="rows">
+              <div><span>Project</span><span>Highway &amp; bridge work</span></div>
+              <div><span>Prime winner</span><span>Large EPC · ₹450 Cr</span></div>
+              <div class="hl"><span>Matched scope</span><span>Steel fabrication</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Getting started</span>
+        <h2>Set up once. Get matched tenders every day.</h2>
+      </div>
+      <div class="steps rv">
+        <div class="step"><span class="n">STEP 01</span><h3>30-minute call</h3><p>Tell us what you make, the sizes and grades, your capacity and the states you supply to. Bring a product catalogue if you have one.</p><div class="when">TODAY</div></div>
+        <div class="step"><span class="n">STEP 02</span><h3>We build your profile</h3><p>Our team sets up your matching profile and shows you the tenders it would have caught over the last few weeks. You correct it until it's right.</p><div class="when">FIRST WEEK</div></div>
+        <div class="step"><span class="n">STEP 03</span><h3>Daily alerts</h3><p>Matched tenders land on WhatsApp and email every morning, with summaries, documents and deadlines. Nothing to install.</p><div class="when">EVERY DAY</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Pricing</span>
+        <h2>One tender you win pays for years of Bidscan.</h2>
+      </div>
+      <div class="pricing rv">
+        <div class="price-main">
+          <span class="eyebrow">Tender discovery</span>
+          <div class="price"><span class="from">from</span><strong>₹5,500</strong><span class="per">/ month</span></div>
+          <p class="price-note">Final price depends on your product range and number of states.</p>
+          <ul class="incl">
+            <li><svg><use href="#i-check"/></svg> Daily screening across GeM, IREPS, CPPP, state portals and PSUs</li>
+            <li><svg><use href="#i-check"/></svg> Spec-level matching to your products, sizes and grades</li>
+            <li><svg><use href="#i-check"/></svg> Tender summaries with PQ, EMD and BOQ extracted</li>
+            <li><svg><use href="#i-check"/></svg> Alerts on WhatsApp and email</li>
+            <li><svg><use href="#i-check"/></svg> A dedicated person who knows your business</li>
+          </ul>
+        </div>
+        <div class="price-side">
+          <h3>Need more than alerts?</h3>
+          <p>Add-ons for teams that bid regularly. Priced on the call.</p>
+          <ul class="addons">
+            <li>Costing from drawings &amp; BOQ</li>
+            <li>Bid pack and annexure preparation</li>
+            <li>Subcontract radar on awarded tenders</li>
+          </ul>
+          <a href="#book" class="btn btn-primary">Book a demo to get a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section class="block book" id="book">
+    <div class="wrap">
+      <div class="book-intro">
+        <span class="eyebrow">Book a demo</span>
+        <h2>See the tenders you missed last month.</h2>
+        <p>A free 30-minute call with our founder. Tell us what you make — we'll show you real tenders from the last few weeks that match.</p>
+        <ul class="agenda">
+          <li><b>10 min</b><span>Your products, capacity and the states you supply to</span></li>
+          <li><b>15 min</b><span>Live: matched tenders for your business, with summaries</span></li>
+          <li><b>5 min</b><span>Pricing and next steps — no obligation</span></li>
+        </ul>
+        <p class="alt-contact">Prefer WhatsApp? <a href="https://wa.me/918828290628?text=Hi%2C%20I%27d%20like%20a%20Bidscan%20demo." target="_blank" rel="noopener">+91 88282 90628</a><br>or email <a href="mailto:contact@bidscan.in">contact@bidscan.in</a></p>
+      </div>
+
+      <div class="funnel" id="funnel">
+        <div class="funnel-steps" aria-hidden="true">
+          <div class="on" id="fs1"><span class="k">1</span> About your business</div>
+          <div id="fs2"><span class="k">2</span> Pick a time</div>
+        </div>
+
+        <form id="lead-form" novalidate>
+          <div class="two">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="f-phone">WhatsApp number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field">
+            <label for="f-products">What do you make or supply? <span class="hint">— products, sizes, grades</span></label>
+            <textarea id="f-products" name="products" placeholder="e.g. SS &amp; MS fasteners M24 and above, alloy steel, to drawing" required></textarea>
+          </div>
+          <fieldset class="field">
+            <legend>Where do you bid today?</legend>
+            <div class="chips" role="radiogroup">
+              <label class="chip"><input type="radio" name="stage" value="Not bidding yet"><span>Not bidding yet</span></label>
+              <label class="chip"><input type="radio" name="stage" value="GeM only"><span>GeM only</span></label>
+              <label class="chip"><input type="radio" name="stage" value="GeM + state/PSU portals"><span>GeM + state / PSU portals</span></label>
+              <label class="chip"><input type="radio" name="stage" value="Bidding regularly, many portals"><span>Bidding regularly</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>States you supply to <span class="hint">— pick any</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="states" value="Madhya Pradesh"><span>Madhya Pradesh</span></label>
+              <label class="chip"><input type="checkbox" name="states" value="Maharashtra"><span>Maharashtra</span></label>
+              <label class="chip"><input type="checkbox" name="states" value="Chhattisgarh"><span>Chhattisgarh</span></label>
+              <label class="chip"><input type="checkbox" name="states" value="Rajasthan"><span>Rajasthan</span></label>
+              <label class="chip"><input type="checkbox" name="states" value="Uttar Pradesh"><span>Uttar Pradesh</span></label>
+              <label class="chip"><input type="checkbox" name="states" value="Gujarat"><span>Gujarat</span></label>
+              <label class="chip"><input type="checkbox" name="states" value="All India"><span>All India</span></label>
+            </div>
+          </fieldset>
+          <p class="err" id="form-err" role="alert">Please fill in the highlighted fields.</p>
+          <div class="form-foot">
+            <small>We only use this to prepare for your call. No spam.</small>
+            <button type="submit" class="btn btn-primary">Next: pick a time <svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+
+        <div class="cal-wrap" id="cal-wrap">
+          <div class="cal-bar"><span id="cal-hello">Pick a time that works for you.</span><button type="button" id="cal-back">← Edit details</button></div>
+          <div id="cal-inline"><div class="cal-loading">Loading calendar…</div></div>
+        </div>
+
+        <div class="done-msg" id="done-msg" role="status">
+          <div class="tick"><svg width="28" height="28"><use href="#i-check"/></svg></div>
+          <h3>You're booked.</h3>
+          <p>A calendar invite is on its way to your email. We'll also message you on WhatsApp before the call with a few tenders we've already found for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap faq">
+      <div class="sec-head rv" style="margin-bottom:0">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions manufacturers ask us.</h2>
+      </div>
+      <div class="rv">
+        <details><summary>Which portals do you cover?</summary><p>GeM, CPPP (eprocure.gov.in), IREPS (Railways), defence procurement, PSU portals like BHEL, NTPC, BEL, BEML, Coal India and IOCL, and state e-procurement portals across India — 50+ in total, checked every day.</p></details>
+        <details><summary>How is this different from other tender sites?</summary><p>Most tender sites match keywords in titles. We read the tender documents — specs, BOQ, drawings, eligibility — and match them to what your factory actually makes and can qualify for. You get fewer alerts, and the ones you get are worth opening.</p></details>
+        <details><summary>Do I need to install any software?</summary><p>No. Alerts and summaries come on WhatsApp and email.</p></details>
+        <details><summary>We already have someone checking tenders. Why do we need this?</summary><p>Bidscan makes that person faster. Instead of 2–3 hours of opening PDFs, they get a shortlist with the important details already pulled out — and they stop missing tenders on portals they don't check.</p></details>
+        <details><summary>Can you help with the actual bid?</summary><p>Yes. Costing from drawings, annexure filling and bid pack preparation are available as add-ons. We'll scope it on the demo call.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#" class="logo">bidscan<span>.in</span></a>
+      <p style="margin-top:10px;max-width:300px">AI tender discovery and bid preparation for Indian manufacturers. Bhopal, Madhya Pradesh.</p>
+    </div>
+    <div class="f-links">
+      <div><b>Product</b><a href="#how">How it works</a><a href="#features">What you get</a><a href="#pricing">Pricing</a></div>
+      <div><b>Contact</b><a href="mailto:contact@bidscan.in">contact@bidscan.in</a><a href="https://wa.me/918828290628" target="_blank" rel="noopener">WhatsApp +91 88282 90628</a><a href="#book">Book a demo</a></div>
+    </div>
+    <p class="copy">© 2026 bidscan.in</p>
+  </div>
+</footer>
+
+<a href="#book" class="btn btn-primary mcta" id="mcta">Book a free demo</a>
+
+<script src="assets/app.js" defer></script>
 </body>
 </html>
