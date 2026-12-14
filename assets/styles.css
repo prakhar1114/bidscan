@@ -206,6 +206,11 @@ section.block { padding: 104px 0; }
 .radar-list .b { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-400); flex: none; }
 .radar-list .b.y { background: #d59a2b; }
 
+.vault { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+.vault-label { font: 500 12px/1 var(--mono); color: var(--muted); margin-right: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.vault span:not(.vault-label) { font-size: 13px; padding: 6px 10px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
+.vault span:not(.vault-label)::before { content: "✓ "; color: var(--teal); font-weight: 600; }
+
 /* how it works */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .step { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
