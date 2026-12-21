@@ -67,6 +67,8 @@ p { text-wrap: pretty; }
 .nav .wrap { display: flex; align-items: center; height: 68px; gap: 32px; }
 .logo { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--teal); text-decoration: none; }
 .logo span { color: var(--teal-400); font-weight: 600; }
+.logo { display: inline-flex; align-items: center; }
+.logo-icon { width: 30px; height: 30px; margin-right: 8px; border-radius: 7px; flex: none; }
 .nav-links { display: flex; gap: 26px; margin-left: auto; }
 .nav-links a { text-decoration: none; color: var(--ink-2); font-size: 15px; font-weight: 500; }
 .nav-links a:hover { color: var(--ink); }
